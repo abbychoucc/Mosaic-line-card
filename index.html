@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>分享顧問名片</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif;
+      background: #f6f5f0;
+      color: #2b2b2b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .box {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 28px 24px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+    }
+    h1 { font-size: 18px; margin: 0 0 10px; }
+    p { font-size: 14px; color: #666666; margin: 0 0 20px; line-height: 1.6; }
+    button {
+      background: #3d4035;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-size: 15px;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:disabled { background: #999999; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>顧問數位名片</h1>
+    <p id="status">正在準備 LINE 分享視窗...</p>
+    <button id="shareBtn" disabled onclick="sendCard()">選擇對象傳送名片</button>
+  </div>
+
+  <script>
+    const LIFF_ID = "2013098819-JjozBE2m";
+    const BASE_URL = "https://abbychoucc.github.io/Mosaic-line-card";
+
+    const flexCard = {
+      type: "bubble",
+      size: "giga",
+      hero: {
+        type: "image",
+        url: `${BASE_URL}/banner.png`,
+        size: "full",
+        aspectRatio: "3:1",
+        aspectMode: "cover"
+      },
+      body: {
+        type: "box",
+        layout: "vertical",
+        spacing: "md",
+        paddingAll: "22px",
+        contents: [
+          {
+            type: "text",
+            text: "Abby",
+            weight: "bold",
+            size: "xl",
+            color: "#222222"
+          },
+          {
+            type: "text",
+            text: "尊榮團體服務顧問",
+            weight: "bold",
+            size: "md",
+            color: "#4A4E3D",
+            margin: "xs"
+          },
+          {
+            type: "separator",
+            margin: "lg",
+            color: "#E8E6DF"
+          },
+          {
+            type: "box",
+            layout: "vertical",
+            spacing: "md",
+            margin: "lg",
+            contents: [
+              {
+                type: "box",
+                layout: "baseline",
+                spacing: "sm",
+                contents: [
+                  { type: "text", text: "•", size: "sm", color: "#4A4E3D", flex: 0 },
+                  {
