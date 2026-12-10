@@ -101,4 +101,132 @@
                 spacing: "sm",
                 contents: [
                   { type: "text", text: "•", size: "sm", color: "#4A4E3D", flex: 0 },
-                  {
+{ type: "text", text: "預計工作室？永康東門 / 竹北高鐵", size: "sm", color: "#333333", wrap: true }
+                ]
+              },
+              {
+                type: "box",
+                layout: "baseline",
+                spacing: "sm",
+                contents: [
+                  { type: "text", text: "•", size: "sm", color: "#4A4E3D", flex: 0 },
+                  { type: "text", text: "預計活動日期？", size: "sm", color: "#333333", wrap: true }
+                ]
+              },
+              {
+                type: "box",
+                layout: "baseline",
+                spacing: "sm",
+                contents: [
+                  { type: "text", text: "•", size: "sm", color: "#4A4E3D", flex: 0 },
+                  { type: "text", text: "預計活動人數？", size: "sm", color: "#333333", wrap: true }
+                ]
+              }
+            ]
+          },
+          {
+            type: "box",
+            layout: "vertical",
+            backgroundColor: "#F6F5F0",
+            cornerRadius: "8px",
+            paddingAll: "12px",
+            margin: "lg",
+            contents: [
+              {
+                type: "text",
+                text: "最近客人詢問量大，先幫您同步查詢喔",
+                size: "xs",
+                color: "#555555",
+                wrap: true,
+                align: "center"
+              }
+            ]
+          },
+          {
+            type: "box",
+            layout: "horizontal",
+            spacing: "sm",
+            margin: "xl",
+            contents: [
+              {
+                type: "button",
+                style: "secondary",
+                height: "sm",
+                color: "#F2F1EC",
+                action: {
+                  type: "uri",
+                  label: "分享名片",
+                  uri: `https://liff.line.me/${LIFF_ID}`
+                }
+              },
+              {
+                type: "button",
+                style: "primary",
+                height: "sm",
+                color: "#3D4035",
+                action: {
+                  type: "uri",
+                  label: "看更多分享",
+                  uri: "https://mosaicartstudio.tw/"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      footer: {
+        type: "box",
+        layout: "vertical",
+        backgroundColor: "#3D4035",
+        paddingAll: "12px",
+        contents: [
+          {
+            type: "text",
+            text: "© Mosaic Art Studio Taiwan",
+            color: "#FFFFFF",
+            size: "xs",
+            align: "center"
+          }
+        ]
+      }
+    };
+
+    async function main() {
+      try {
+        await liff.init({ liffId: LIFF_ID });
+        if (!liff.isLoggedIn()) {
+          liff.login();
+          return;
+        }
+        document.getElementById("status").textContent = "已就緒，點擊下方按鈕即可傳送名片。";
+        document.getElementById("shareBtn").disabled = false;
+      } catch (err) {
+        document.getElementById("status").textContent = "初始化失敗，請確認 LIFF ID 與網址設定。";
+      }
+    }
+
+    async function sendCard() {
+      if (!liff.isApiAvailable("shareTargetPicker")) {
+        alert("請在手機 LINE 應用程式內開啟此連結。");
+        return;
+      }
+      try {
+        const res = await liff.shareTargetPicker([
+          {
+            type: "flex",
+            altText: "Abby｜尊榮團體服務顧問名片",
+            contents: flexCard
+          }
+        ]);
+        if (res) {
+          document.getElementById("status").textContent = "名片已成功送出！";
+        }
+      } catch (err) {
+        document.getElementById("status").textContent = "分享已取消或發生錯誤。";
+      }
+    }
+
+    main();
+  </script>
+</body>
+</html>
